@@ -857,6 +857,8 @@ render();
 // Chart.js carga en paralelo; el gráfico se dibuja en cuanto llega.
 addEventListener('DOMContentLoaded', () => { if (ui.tab === 'resumen') render(true); });
 navigator.storage?.persist?.().catch(() => {});
+// Con sw.js en la misma carpeta, la app también abre sin conexión. Sin él, funciona igual pero necesita internet.
+if (location.protocol.startsWith('http')) navigator.serviceWorker?.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
